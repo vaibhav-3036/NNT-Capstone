@@ -1,3 +1,13 @@
+## Project folders
+
+- **Part A** – `CPU.hdl`, `Memory.hdl`, `Computer.hdl`, and their test files.
+- **Part B** – `assembler.py`, the assembler test programs and outputs, and `symbols.txt`.
+- **Part C** – `Box.asm`, its generated `Box.hack`, and the CPU Emulator screenshot.
+
+The project brief and report remain in the project root. From the project root,
+run `python3 "Part B/assembler.py"` to assemble the Part B test programs and
+regenerate `Part C/Box.hack`.
+
 *Part A– Build the computer*  
 
 Join your lab chips (gates, ALU, registers, RAM, PC) into CPU.hdl, Memory.hdl and Computer.hdl.
@@ -35,5 +45,5 @@ Write Box.asm in Hack assembly. While any key is pressed, a black box appears. W
 Your box (K = 96): starts at row 96, is 20 rows tall, and is 16 ×((96 mod 4)+1) = 16 pixels wide from the left edge. 
 Convert it with your own assembler from Part B (not the official one), run it in the CPU Emulator, and take a screenshot of your box.
 
-![Box output for K = 96 (rows 96-115, 16 pixels wide, key pressed)](box_output.png)
+![Box output for K = 96 (rows 96-115, 16 pixels wide, key pressed)](Part%20C/box_output.png)
 

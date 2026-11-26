@@ -236,11 +236,19 @@ def second_pass(instructions, symbols):
 
 
 # Assemble one ASM file
-def assemble_file(filename):
+def assemble_file(filename, source_path=None, destination_path=None):
 
-    input_path = INPUT_FOLDER / filename
+    input_path = (
+        Path(source_path)
+        if source_path is not None
+        else INPUT_FOLDER / filename
+    )
     output_name = Path(filename).with_suffix(".hack").name
-    output_path = OUTPUT_FOLDER / output_name
+    output_path = (
+        Path(destination_path)
+        if destination_path is not None
+        else OUTPUT_FOLDER / output_name
+    )
 
     instructions = clean_file(input_path)
 
@@ -253,7 +261,7 @@ def assemble_file(filename):
     # Pass 2
     machine_code = second_pass(instructions, symbols)
 
-    OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w") as file:
         for binary in machine_code:
@@ -286,7 +294,7 @@ if __name__ == "__main__":
 
     print("Hack Assembler Started!")
 
-    files = ["Add.asm", "Max.asm", "Rect.asm", "Pong.asm", "box.asm"]
+    files = ["Add.asm", "Max.asm", "Rect.asm", "Pong.asm"]
     all_symbols = {}
 
     for filename in files:
@@ -294,6 +302,16 @@ if __name__ == "__main__":
             all_symbols[filename] = assemble_file(filename)
         except Exception as error:
             print("Error in", filename, ":", error)
+
+    box_path = PROJECT_FOLDER.parent / "Part C" / "Box.asm"
+    try:
+        all_symbols["Box.asm"] = assemble_file(
+            "Box.asm",
+            source_path=box_path,
+            destination_path=box_path.with_suffix(".hack")
+        )
+    except Exception as error:
+        print("Error in Box.asm:", error)
 
     save_symbols(all_symbols)
     print("Symbols saved to symbols.txt")
