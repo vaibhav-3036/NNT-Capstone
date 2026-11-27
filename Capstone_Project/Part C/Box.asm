@@ -1,9 +1,9 @@
 
 // Capstone Project - Part C
-// Student K = 96
-// Box starts at row 96 (16384 + 96*32 = 19456)
+// Student K = 27
+// Box starts at row 27 (16384 + 27*32 = 17248)
 // Height = 20 rows
-// Width = 16 x ((96 mod 4) + 1) = 16 pixels (one screen word)
+// Width = 16 x ((27 mod 4) + 1) = 64 pixels (four screen words)
 
 // Continuously check keyboard
 (START)
@@ -17,7 +17,7 @@
 
 // Draw black box
 (DRAW_SETUP)
-    @19456
+    @17248
     D=A
     @address
     M=D
@@ -28,13 +28,27 @@
     M=D
 
 (DRAW_LOOP)
+    @4
+    D=A
+    @width
+    M=D
+
+(DRAW_WORD_LOOP)
     @address
     A=M
     M=-1
 
     @address
+    M=M+1
+
+    @width
+    MD=M-1
+    @DRAW_WORD_LOOP
+    D;JGT
+
+    @address
     D=M
-    @32
+    @28
     D=D+A
     @address
     M=D
@@ -49,7 +63,7 @@
 
 // Clear box when key is released
 (CLEAR_SETUP)
-    @19456
+    @17248
     D=A
     @address
     M=D
@@ -60,13 +74,27 @@
     M=D
 
 (CLEAR_LOOP)
+    @4
+    D=A
+    @width
+    M=D
+
+(CLEAR_WORD_LOOP)
     @address
     A=M
     M=0
 
     @address
+    M=M+1
+
+    @width
+    MD=M-1
+    @CLEAR_WORD_LOOP
+    D;JGT
+
+    @address
     D=M
-    @32
+    @28
     D=D+A
     @address
     M=D

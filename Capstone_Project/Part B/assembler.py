@@ -270,7 +270,7 @@ def assemble_file(filename, source_path=None, destination_path=None):
     print(filename, "->", output_name, "completed")
     print("Machine instructions:", len(machine_code))
 
-    # Extra feature (K = 96, 96 mod 3 = 0): return user labels and variables
+    # Extra feature (K = 27, 27 mod 3 = 0): return user labels and variables
     predefined = create_symbol_table()
     return {k: v for k, v in symbols.items() if k not in predefined}
 
